@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#54219a">
+  <meta name="description" content="Personal Planet Fitness workout and progress tracker">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>My Workout Tracker</title>
+  <style>
+    :root{color-scheme:light dark;--purple:#6525b5;--green:#16875b;--line:color-mix(in srgb,CanvasText 17%,transparent);--panel:color-mix(in srgb,Canvas 94%,CanvasText 6%)}
+    *{box-sizing:border-box}body{margin:0;font:15px system-ui,-apple-system,sans-serif;background:Canvas;color:CanvasText}
+    main{max-width:900px;margin:auto;padding:14px 14px 40px}.hero{background:linear-gradient(125deg,#32106c,#6525b5);color:white;padding:19px;border-radius:17px}
+    h1{font-size:23px;margin:0 0 4px}.sub{font-size:12px;opacity:.82}.stats,.tabs,.grid2{display:grid;gap:8px}.stats{grid-template-columns:repeat(3,1fr);margin:12px 0}.tabs{grid-template-columns:repeat(4,1fr);margin:12px 0}
+    .stat,.panel,.exercise{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px}.stat b{display:block;font-size:20px}
+    button,input,select,textarea{font:inherit}button{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--panel);color:inherit;cursor:pointer}
+    button.active,.primary{background:var(--purple);color:white;border-color:var(--purple)}button:disabled{opacity:.5}
+    .tabs button{font-size:12px;padding:10px 3px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+    h2{font-size:18px;margin:0 0 9px}h3{font-size:15px;margin:0 0 7px}.muted{color:color-mix(in srgb,CanvasText 60%,transparent);font-size:12px}
+    label{display:block;font-size:12px;margin:8px 0 4px;color:color-mix(in srgb,CanvasText 70%,transparent)}
+    input,select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:Canvas;color:CanvasText;min-width:0}
+    input[type=checkbox]{width:auto;accent-color:var(--green)}.field{flex:1;min-width:130px}.grid2{grid-template-columns:1fr 1fr}
+    .exercise{margin:9px 0}.exercise.done{border-color:var(--green)}.exname{font-weight:750}.tag{font-size:11px;border:1px solid var(--line);padding:3px 7px;border-radius:20px}
+    .recommend{padding:9px;margin:9px 0;background:color-mix(in srgb,var(--purple) 8%,Canvas);border-radius:9px}.recommend strong{font-size:19px;color:var(--green)}
+    .sets{display:grid;grid-template-columns:24px 1fr 1fr 26px;gap:6px;align-items:end}.sets input{text-align:center;padding:8px 3px}.sets small{text-align:center;font-size:10px;color:gray}
+    .bar{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin:9px 0}.bar span{display:block;height:100%;background:var(--green)}
+    .actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.actions button{flex:1}.hidden{display:none!important}
+    table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+    .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.calendar button{padding:8px 1px;font-size:12px}.marked{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,Canvas)}
+    .good{color:var(--green)}.notice{padding:10px;border-radius:9px;background:color-mix(in srgb,#d28b2c 12%,Canvas);font-size:12px}
+    svg{max-width:100%}@media(min-width:650px){.tabs button{font-size:14px}.exercise-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.exercise{margin:0 0 8px}}
+  </style>
+</head>
+<body>
+<main id="app">
+  <header class="hero"><div class="row between"><div><h1>My Workout Tracker</h1><div class="sub">Planet Fitness · PPL training · Progress over time</div></div><div id="today" class="sub"></div></div></header>
+  <div class="stats"><div class="stat"><b id="workoutCount">0</b><span class="muted">Workouts</span></div><div class="stat"><b id="prCount">0</b><span class="muted">Exercise records</span></div><div class="stat"><b id="weekCount">0</b><span class="muted">This week</span></div></div>
+  <nav class="tabs"><button class="active" data-tab="workout">🏋️ Workout</button><button data-tab="progress">📈 Progress</button><button data-tab="calendar">🗓 Calendar</button><button data-tab="body">⚖️ Body</button></nav>
+  <section id="workout">
+    <div class="panel"><div class="row between"><h2 id="dayTitle">Today's workout</h2><span class="tag" id="scheduleTag">Scheduled</span></div>
+      <div class="row between"><div><div id="workoutName" style="font-size:21px;font-weight:800;color:#9b6ce0">Push A</div><div class="muted" id="focus"></div></div><div class="field" style="max-width:180px"><label for="plan">Choose workout</label><select id="plan"></select></div></div>
+      <div class="bar"><span id="bar" style="width:0%"></span></div><div id="completion" class="muted">0 exercises complete</div>
+    </div>
+    <h2 style="margin:14px 0 8px">Exercise log</h2><div id="exerciseList" class="exercise-list"></div>
+    <div class="panel" style="margin-top:10px"><div class="grid2"><div><label for="date">Workout date</label><input id="date" type="date"></div><div><label for="cardio">Cardio minutes</label><input id="cardio" type="number" min="0" placeholder="Optional"></div></div>
+      <label for="notes">Workout notes</label><textarea id="notes" rows="2" placeholder="Energy, form, adjustments..."></textarea>
+      <div class="actions"><button id="clear">Clear entries</button><button class="primary" id="save">Save workout</button></div><div id="saveMessage" class="muted" style="margin-top:7px">Your workouts are saved separately from app updates.</div>
+    </div>
+    <div class="panel" style="margin-top:10px"><h3>Weekly schedule</h3><table><tbody><tr><td>Monday</td><td>Push A</td></tr><tr><td>Tuesday</td><td>Pull A</td></tr><tr><td>Wednesday</td><td>Recovery / cardio</td></tr><tr><td>Thursday</td><td>Legs A</td></tr><tr><td>Friday</td><td>Recovery / cardio</td></tr><tr><td>Saturday</td><td>Push B</td></tr><tr><td>Sunday</td><td>Rest</td></tr></tbody></table><p class="muted">Pull B and Legs B remain available in the selector.</p></div>
+  </section>
+  <section id="progress" class="hidden"><div class="panel"><h2>Strength progression</h2><label for="progressExercise">Exercise</label><select id="progressExercise"></select><div id="summary" style="margin:10px 0"></div><svg id="chart" viewBox="0 0 320 150" role="img" aria-label="Strength progression chart"></svg></div><div class="panel" style="margin-top:10px"><h2>Personal records</h2><div id="records" class="muted"></div></div><div class="panel" style="margin-top:10px"><h2>Recent workouts</h2><div id="history"></div></div></section>
+  <section id="calendar" class="hidden"><div class="panel"><div class="row between"><button id="prev">‹</button><h2 id="month"></h2><button id="next">›</button></div><div class="calendar muted"><div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div></div><div class="calendar" id="days" style="margin-top:6px"></div><p class="muted">Green dates contain saved workouts. Select a date to review.</p></div><div class="panel" id="dayDetail" style="margin-top:10px">Select a date.</div></section>
+  <section id="body" class="hidden"><div class="panel"><h2>Body measurements</h2><div class="grid2"><div><label for="bodyDate">Date</label><input id="bodyDate" type="date"></div><div><label for="weight">Body weight (lb)</label><input id="weight" type="number" min="0" step=".1"></div><div><label for="waist">Waist (in)</label><input id="waist" type="number" min="0" step=".1"></div></div><label for="bodyNotes">Notes</label><textarea id="bodyNotes" rows="2"></textarea><div class="actions"><button class="primary" id="saveBody">Save measurement</button></div></div><div class="panel" style="margin-top:10px"><h2>Measurement history</h2><div id="bodyHistory"></div></div></section>
+  <div class="panel" style="margin-top:12px"><h2>Data backup</h2><p class="muted">Workout history is stored in this browser on this device, separately from the app files. Export backups regularly. Do not clear Safari website data unless you have a backup.</p><div class="actions"><button id="export">Export JSON backup</button><button id="import">Import backup</button><button id="csv">Export CSV</button></div><input type="file" id="file" accept=".json,application/json" class="hidden"><div id="backupMessage" class="muted"></div></div>
+  <p class="muted" style="text-align:center;margin-top:16px">Version 1.0 · Offline-ready · Your data stays on this device</p>
+</main>
+<script src="./app.js"></script>
+</body></html>
