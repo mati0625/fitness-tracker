@@ -2,12 +2,12 @@
   "id": "./",
   "name": "Fitness Workout Tracker",
   "short_name": "Fitness Tracker",
-  "description": "Personal workout and progression tracker",
+  "description": "Consistency, workout logging, and strength progression tracker",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#54219a",
+  "theme_color": "#6326c5",
   "icons": [
     {
       "src": "./icon-192.png",
